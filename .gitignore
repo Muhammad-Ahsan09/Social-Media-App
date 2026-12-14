@@ -1,3 +1,5 @@
 node_modules
 .env
 *.env
+solace-ec2-key.pem
+*.pem

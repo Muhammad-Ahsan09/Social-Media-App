@@ -1,0 +1,7 @@
+node_modules
+.env
+.gitignore
+.npm-debug.log
+coverage
+solace-ec2.key.pem
+.pem

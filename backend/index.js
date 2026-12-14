@@ -1,3 +1,6 @@
+const dotenv = require("dotenv")
+dotenv.config()
+
 const express = require("express")
 const { signup, login, logout } = require("./controllers/auth-controllers")
 const cors = require("cors")
@@ -10,7 +13,6 @@ const {getChat, sendMessage} = require("./controllers/chat-controllers")
 const { getSearchResults } = require("./controllers/search-controllers")
 const { postComment, getComments } = require("./controllers/comment-controllers")
 const {app, server} = require("./socket/socket")
-const dotenv = require("dotenv")
 const { default: authRouter } = require("./routes/auth-routes")
 const { default: postsRouter } = require("./routes/posts-routes")
 const { default: momentsRouter } = require("./routes/moments-routes")
@@ -19,7 +21,6 @@ const { default: authMiddleware } = require("./middlewares/authmiddleware")
 const sceneRouter = require("./routes/scenes-router")
 
 
-dotenv.config()
 
 
 const storage = multer.memoryStorage()
@@ -27,7 +28,10 @@ const storage = multer.memoryStorage()
 const upload = multer({storage})
 
 app.use(cors({
-    origin: "https://social-media-app-d66c.vercel.app", 
+    origin: ["https://social-media-app-d66c.vercel.app",
+        "http://localhost:5173"
+    ], 
+
     credentials: true
 }))
 
