@@ -1,0 +1,66 @@
+name: Solace API CI/CD
+
+on:
+  push:
+    branches:
+      - main
+    
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+        
+      - name: Install dependencies
+        working-directory: ./backend
+        run: npm ci
+
+      # - name: Run tests
+      #   working-directory: ./backend
+      #   run: npm test
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+        
+      - name: Build and push Docker Image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          push: true
+          tags: | 
+            ${{ secrets.DOCKERHUB_USERNAME }}/solace-backend:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/solace-backend:${{ github.sha }}
+          
+      - name: Deploy to EC2
+        uses: appleboy/ssh-action@v1.2.0
+        with: 
+          host: ${{ secrets.EC2_HOST }}
+          username: ubuntu
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            set -e
+            
+            sudo docker pull ${{ secrets.DOCKERHUB_USERNAME }}/solace-backend:latest
+
+            sudo docker stop solace-api
+            sudo docker rm solace-api
+
+            sudo docker run -d \
+              --name solace-api \
+              --restart unless-stopped \
+              -p 8000:8000 \
+              --env-file /home/ubuntu/solace.env \
+              ${{ secrets.DOCKERHUB_USERNAME }}/solace-backend:latest

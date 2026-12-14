@@ -3,3 +3,4 @@ node_modules
 *.env
 solace-ec2-key.pem
 *.pem
+dockerhub-personal-access-token.txt

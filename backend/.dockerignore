@@ -5,3 +5,4 @@ node_modules
 coverage
 solace-ec2.key.pem
 .pem
+dockerhub-personal-access-token.txt
