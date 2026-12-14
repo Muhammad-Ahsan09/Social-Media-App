@@ -40,7 +40,7 @@ app.use(cookieParser())
 app.use(express.static("public"))
 
 app.get("/", (req, res) => {
-    return res.send("<h1>Server working</h1>")
+    return res.send("<h1>CI/CD Pipeline working bro</h1>")
 })
 
 app.use("/api/auth", authRouter)
