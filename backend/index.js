@@ -39,9 +39,84 @@ app.use(express.json())
 app.use(cookieParser())
 app.use(express.static("public"))
 
+
 app.get("/", (req, res) => {
-    return res.send("<h1>CI/CD Pipeline working bro</h1>")
-})
+  res.send(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Solace API | Server Status</title>
+    </head>
+
+    <body style="
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f1f5f3;
+      font-family: Arial, sans-serif;
+      color: #294c46;
+    ">
+
+      <div style="
+        text-align: center;
+        background: white;
+        padding: 45px 60px;
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+        max-width: 400px;
+      ">
+
+        <div style="
+          display: inline-block;
+          background: #e4f7ed;
+          color: #16834a;
+          padding: 8px 16px;
+          border-radius: 30px;
+          font-size: 13px;
+          font-weight: bold;
+          margin-bottom: 20px;
+        ">
+          ● SERVER ONLINE
+        </div>
+
+        <h1 style="
+          margin: 0 0 12px;
+          font-size: 32px;
+        ">
+          Solace API
+        </h1>
+
+        <p style="
+          color: #64748b;
+          font-size: 15px;
+          line-height: 1.6;
+          margin: 0;
+        ">
+          Your backend server is up and running.
+          All systems are ready to handle requests.
+        </p>
+
+        <div style="
+          margin-top: 30px;
+          padding-top: 20px;
+          border-top: 1px solid #edf0ee;
+          font-size: 12px;
+          color: #94a3b8;
+        ">
+          Powered by Node.js & Express
+        </div>
+
+      </div>
+
+    </body>
+    </html>
+  `);
+});
+
 
 app.use("/api/auth", authRouter)
 app.use("/api/posts", postsRouter)
