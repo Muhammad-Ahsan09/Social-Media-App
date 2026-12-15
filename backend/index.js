@@ -87,7 +87,7 @@ app.get("/", (req, res) => {
           margin: 0 0 12px;
           font-size: 32px;
         ">
-          Solace API
+          Solace BACKEND
         </h1>
 
         <p style="
