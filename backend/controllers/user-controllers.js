@@ -88,20 +88,9 @@ const updateProfileImage = async (req, res) => {
         );
 
         image_name = result.secure_url
-        console.log(image_name)
         
         const response = await pool.query(`SELECT profile_pic_url FROM users WHERE id = ?;`, [userid])
-        console.log(response[0][0].profile_pic_url)
 
-        // if(response[0][0].profile_pic_url != "default-profile-pic.png") {
-        //     fs.unlink(`public/profile-images/${response[0][0].profile_pic_url}`, (err) => {
-        //         if(err){
-        //             console.log(err.message)
-        //         }
-    
-        //     });
-        // }
-        
 
         await pool.query(`UPDATE users SET profile_pic_url = ? WHERE id = ?;`, [image_name, userid, image_name])
 

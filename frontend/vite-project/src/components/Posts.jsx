@@ -5,6 +5,7 @@ import { Link, useParams } from "react-router-dom";
 import { IoIosHeart } from "react-icons/io";
 import LazyImage from "./Image";
 import {useQuery, useMutation, useQueryClient} from "@tanstack/react-query"
+import VideoThumbnail from "./VideoThumbnail";
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL
 
 const Posts = () => {
@@ -147,13 +148,9 @@ const likeMutation = useMutation({
                     {/* Post media */}
                     <div className="overflow-hidden bg-[#E9EFEB] dark:bg-[#17251F]">
                         {post.resource_type === "video" ? (
-                            <video
+                            <VideoThumbnail
                                 src={post.imageUrl}
-                                controls
-                                muted
-                                loop
-                                playsInline
-                                className="block h-auto max-h-[65vh] w-full object-contain"
+                                alt={`Video by ${post.full_name}`}
                             />
                         ) : (
                             <Link
