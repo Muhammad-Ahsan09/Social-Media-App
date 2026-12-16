@@ -2,10 +2,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaSearch, FaTimes } from "react-icons/fa";
-import LeftSidebar from "../components/LeftSidebar";
-import BottomNavbar from "../components/BottomNavbar";
-import TopNavbar from "../components/TopNavbar";
 import { useQuery } from "@tanstack/react-query";
+import VideoThumbnail from "../components/VideoThumbnail";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
@@ -330,14 +328,10 @@ const Discover = () => {
                                                 }`}
                                         >
                                             {post.resource_type === "video" ? (
-                                                <video
+                                                <VideoThumbnail
                                                     src={post.imageUrl}
-                                                    muted
-                                                    loop
-                                                    playsInline
-                                                    preload="metadata"
-                                                    aria-label="Discover video"
-                                                    className="block h-auto max-h-[560px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+                                                    alt={`Video by ${post.full_name}`}
+                                                    page="Discover"
                                                 />
                                             ) : (
                                                 <img
